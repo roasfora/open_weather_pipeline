@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: stg_openweather_forecast
+    description: "Silver staging model with cleaned and typed OpenWeather forecast data."
+    columns:
+      - name: dt
+        tests: [not_null]
+      - name: forecast_time_utc
+        tests: [not_null]
+      - name: city_name
+        tests: [not_null]
+
+  - name: hourly_forecast_latest
+    description: "Gold table with the latest forecast per (city, dt)."
+    columns:
+      - name: dt
+        tests: [not_null]
+      - name: forecast_time_utc
+        tests: [not_null]
+      - name: city_name
+        tests: [not_null]
+
+  - name: daily_forecast_summary
+    description: "Gold daily aggregated forecast summary."
+    columns:
+      - name: forecast_date
+        tests: [not_null]
+      - name: city_name
+        tests: [not_null]

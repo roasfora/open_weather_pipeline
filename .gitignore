@@ -1,6 +1,16 @@
-.env
-data/
-__pycache__/
+# Python
 .venv/
+__pycache__/
 *.pyc
-.DS_Store
+
+# Local secrets
+.env
+
+# Data outputs
+data/
+logs/
+
+# dbt artifacts
+target/
+dbt_packages/
+logs/
